@@ -19,8 +19,8 @@
   exact, pairwise-disjoint nested adapters. Never merge their class trees.
 - Metrakron must not depend on the ERYDON mod. Its selected ERYDON visual assets
   are local, attributed copies with their own licence records.
-- Never alter the protected CurseForge instance while developing or testing
-  this project without a new explicit request.
+- Keep routine development and isolated smoke tests out of the protected
+  CurseForge profile. Use the delivery rules below for requested test JARs.
 
 ## Timing contract
 
@@ -67,8 +67,18 @@
 - Use the isolated smoke clients for representative runtime checks. They must
   preserve the full production candidate list, replace only the selected
   adapter with its development-mapped equivalent, and run at that adapter's
-  declared Loader floor. They do not replace the production-JAR audit. Never
-  use or alter a normal CurseForge instance unless Oliver explicitly requests
-  that exact instance.
+  declared Loader floor. They do not replace the production-JAR audit.
 - Keep build output, run folders, logs, saves, caches, and IntelliJ files out of
   Git.
+
+## Mod versions and test JARs
+
+Use exactly three numeric parts (`n.n.x`) for all mod versions, including tests. Never add a fourth number. Normally increment only the third (patch) number for a new version. Bump the patch once per push of new mod commits unless the owner specifies otherwise. A bump already included in that work counts.
+
+For requested builds on the owner’s PC, use the local Collection guide for paths and checks. Routine validation and CI leave the live profile alone.
+
+1. Check the universal bundle’s ID, version, Minecraft target and dependencies. Archive every verified new JAR in `Erydon Files/JARs/metrakron`. Preserve the outgoing JAR there before replacement. Verify each copy by SHA-256 and never overwrite a different build.
+2. Install compatible test builds in CurseForge `1.20.1 v3/mods` by default with Minecraft closed, unless the owner requests a build only or another destination. Preserve other mods, worlds, settings and packs.
+3. For installs, confirm exactly one active copy. Verify the archive and any installed copy against the build’s SHA-256. Then remove this task’s staging files and duplicate JARs in `build/libs`. Keep dependencies and unrelated outputs.
+
+Set `mod.version` in `stonecutter.properties.toml`. Deliver only the audited universal bundle containing the 1.20.1 adapter. Never install a loose adapter.
