@@ -36,5 +36,5 @@
 
 The checked-in wrapper bootstrap JAR originates from Gradle 9.5.1 and retains
 its upstream Apache License 2.0 terms at
-`LICENSES/Gradle-9.5.1-LICENSE.txt`. The wrapper JAR and selected Gradle 9.5.1
+`LICENSES/Gradle-9.5.1-LICENSE.txt`. The wrapper JAR and selected Gradle 9.9.0
 binary distribution are both checksum-pinned to Gradle's published hashes.
