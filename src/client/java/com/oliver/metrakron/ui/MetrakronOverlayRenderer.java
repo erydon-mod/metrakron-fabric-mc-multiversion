@@ -9,7 +9,14 @@ import com.oliver.metrakron.overlay.OverlayClock;
 import com.oliver.metrakron.overlay.OverlayLayout;
 import com.oliver.metrakron.overlay.StoneCrop;
 import com.oliver.metrakron.timing.LoadSnapshot;
-//? if >=26.1 {
+//? if >=26.4 {
+/*import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.texture.TextureResources;
+import net.minecraft.resources.Identifier;
+*///?} else if >=26.1 {
 /*import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -290,7 +297,9 @@ public final class MetrakronOverlayRenderer {
     private static boolean initializeNeriumTexture(MinecraftClient client) {
     //?}
         NativeImage image = null;
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*TextureResources texture = null;
+        *///?} else if >=26.1 {
         /*DynamicTexture texture = null;
         *///?} else {
         NativeImageBackedTexture texture = null;
@@ -310,7 +319,9 @@ public final class MetrakronOverlayRenderer {
             image = null;
             //? if <1.21.5
             texture.setFilter(true, false);
-            //? if >=26.1 {
+            //? if >=26.4 {
+            /*OverlayTextures.register(client.getTextureManager(), NERIUM_TEXTURE, texture);
+            *///?} else if >=26.1 {
             /*client.getTextureManager().register(NERIUM_TEXTURE, texture);
             *///?} else {
             client.getTextureManager().registerTexture(NERIUM_TEXTURE, texture);
@@ -367,7 +378,11 @@ public final class MetrakronOverlayRenderer {
         }
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*private static TextureResources createTexture(String name, NativeImage image) {
+        return OverlayTextures.upload(name, image, false);
+    }
+    *///?} else if >=26.1 {
     /*private static DynamicTexture createTexture(String name, NativeImage image) {
         return new DynamicTexture(() -> name, image);
     }
@@ -403,7 +418,22 @@ public final class MetrakronOverlayRenderer {
             int textureWidth,
             int textureHeight
     ) {
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*context.blit(
+                GuiPipeline.TEXTURED,
+                texture,
+                x,
+                y,
+                u,
+                v,
+                width,
+                height,
+                regionWidth,
+                regionHeight,
+                textureWidth,
+                textureHeight
+        );
+        *///?} else if >=26.1 {
         /*context.blit(
                 RenderPipelines.GUI_TEXTURED,
                 texture,

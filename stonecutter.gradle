@@ -10,7 +10,7 @@ plugins {
 
 stonecutter.active('1.20.1') /* [SC] DO NOT EDIT */
 
-def supportedMinecraftVersions = ['1.18.2', '1.19.2', '1.19.4', '1.20.1', '1.20.4', '1.20.6', '1.21.1', '1.21.4', '1.21.8', '1.21.11', '26.1.2', '26.2']
+def supportedMinecraftVersions = ['1.18.2', '1.19.2', '1.19.4', '1.20.1', '1.20.4', '1.20.6', '1.21.1', '1.21.4', '1.21.8', '1.21.11', '26.1.2', '26.2', '26.3', '26.4.1']
 def javaByMinecraftVersion = [
         '1.18.2': 17,
         '1.19.2': 17,
@@ -23,7 +23,9 @@ def javaByMinecraftVersion = [
         '1.21.8': 21,
         '1.21.11': 21,
         '26.1.2': 25,
-        '26.2': 25
+        '26.2': 25,
+        '26.3': 25,
+        '26.4.1': 25
 ]
 def loaderByMinecraftVersion = [
         '1.18.2': '0.16.10',
@@ -37,7 +39,9 @@ def loaderByMinecraftVersion = [
         '1.21.8': '0.16.13',
         '1.21.11': '0.17.3',
         '26.1.2': '0.18.4',
-        '26.2': '0.19.3'
+        '26.2': '0.19.3',
+        '26.3': '0.20.1',
+        '26.4.1': '0.20.1'
 ]
 def minimumFabricLoader = '0.16.10'
 // Keep the outer bundle, smoke bundles and audit on the adapters' release version.
@@ -55,7 +59,8 @@ def metadataDirectory = layout.buildDirectory.dir('generated/universal')
 def smokeTargets = [
         '1201': '1.20.1',
         '12111': '1.21.11',
-        '262': '26.2'
+        '262': '26.2',
+        '2641': '26.4.1'
 ]
 def collectedAdapters = objects.fileCollection()
 

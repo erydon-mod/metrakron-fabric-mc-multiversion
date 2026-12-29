@@ -27,6 +27,8 @@ EXPECTED = {
     "1.21.11": {"java": 21, "loader": "0.17.3"},
     "26.1.2": {"java": 25, "loader": "0.18.4"},
     "26.2": {"java": 25, "loader": "0.19.3"},
+    "26.3": {"java": 25, "loader": "0.20.1"},
+    "26.4.1": {"java": 25, "loader": "0.20.1"},
 }
 OUTER_LOADER_MINIMUM = "0.16.10"
 JAVA_CLASS_MAJOR = {17: 61, 21: 65, 25: 69}

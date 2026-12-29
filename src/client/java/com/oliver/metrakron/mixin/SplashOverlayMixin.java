@@ -36,9 +36,11 @@ abstract class SplashOverlayMixin {
             DrawContext context,
             //?}
     //?}
+            //? if <26.4 {
             int mouseX,
             int mouseY,
             float delta,
+            //?}
             CallbackInfo callbackInfo
     ) {
         MetrakronClient.renderStartupTimer(context);

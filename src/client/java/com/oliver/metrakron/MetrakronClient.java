@@ -65,7 +65,16 @@ public final class MetrakronClient implements ClientModInitializer {
         DesktopOverlayBridge.initialize(
                 FabricLoader.getInstance().getConfigDir().resolve(MOD_ID)
         );
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*Minecraft client = Minecraft.getInstance();
+        ScreenEvents.AFTER_INIT.register((ignoredClient, screen, scaledWidth, scaledHeight) ->
+                ScreenEvents.afterExtract(screen).register(MetrakronClient::renderScreenTimer)
+        );
+        HudElementRegistry.addLast(
+                Identifier.fromNamespaceAndPath(MOD_ID, "world_load_timer"),
+                graphics -> renderWorldTimer(client, graphics)
+        );
+        *///?} else if >=26.1 {
         /*Minecraft client = Minecraft.getInstance();
         ScreenEvents.AFTER_INIT.register((ignoredClient, screen, scaledWidth, scaledHeight) ->
                 ScreenEvents.afterExtract(screen).register(MetrakronClient::renderScreenTimer)
@@ -84,7 +93,12 @@ public final class MetrakronClient implements ClientModInitializer {
         LOGGER.info("ERYDON Metrakron loading timer initialized");
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*private static void renderScreenTimer(
+            Screen screen,
+            GuiGraphicsExtractor context
+    ) {
+    *///?} else if >=26.1 {
     /*private static void renderScreenTimer(
             Screen screen,
             GuiGraphicsExtractor context,

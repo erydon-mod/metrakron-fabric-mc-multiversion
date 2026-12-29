@@ -16,14 +16,15 @@ plugins {
 
 stonecutter {
     create(rootProject) {
-        versions('1.18.2', '1.19.2', '1.19.4', '1.20.1', '1.20.4', '1.20.6', '1.21.1', '1.21.4', '1.21.8', '1.21.11', '26.1.2', '26.2')
+        versions('1.18.2', '1.19.2', '1.19.4', '1.20.1', '1.20.4', '1.20.6', '1.21.1', '1.21.4', '1.21.8', '1.21.11', '26.1.2', '26.2', '26.3', '26.4.1')
         vcsVersion = '1.20.1'
     }
 }
 
 rootProject.name = 'metrakron-fabric-universal'
 
-include 'smoke1201', 'smoke12111', 'smoke262'
+include 'smoke1201', 'smoke12111', 'smoke262', 'smoke2641'
 project(':smoke1201').projectDir = file('tools/smoke/1.20.1')
 project(':smoke12111').projectDir = file('tools/smoke/1.21.11')
 project(':smoke262').projectDir = file('tools/smoke/26.2')
+project(':smoke2641').projectDir = file('tools/smoke/26.4.1')

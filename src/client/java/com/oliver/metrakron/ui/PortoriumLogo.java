@@ -1,6 +1,10 @@
 package com.oliver.metrakron.ui;
 
-//? if >=26.1 {
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.resources.Identifier;
+*///?} else if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
@@ -21,7 +25,11 @@ import com.oliver.metrakron.MetrakronClient;
 import com.oliver.metrakron.overlay.LogoAnimation;
 import java.io.IOException;
 import java.io.InputStream;
-//? if >=26.1 {
+//? if >=26.4 {
+/*import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.renderer.texture.TextureResources;
+*///?} else if >=26.1 {
 /*import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -135,7 +143,9 @@ final class PortoriumLogo {
     private static boolean initializeLogoTexture(MinecraftClient client, Identifier target, String resource, int width, int height) {
     //?}
         NativeImage image = null;
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*TextureResources texture = null;
+        *///?} else if >=26.1 {
         /*DynamicTexture texture = null;
         *///?} else {
         NativeImageBackedTexture texture = null;
@@ -157,7 +167,9 @@ final class PortoriumLogo {
             // Dynamic textures bypass .mcmeta; keep smooth filtering on every adapter.
             //? if <1.21.9
             texture.setFilter(true, false);
-            //? if >=26.1 {
+            //? if >=26.4 {
+            /*OverlayTextures.register(client.getTextureManager(), target, texture);
+            *///?} else if >=26.1 {
             /*client.getTextureManager().register(target, texture);
             *///?} else {
             client.getTextureManager().registerTexture(target, texture);
@@ -179,7 +191,20 @@ final class PortoriumLogo {
         }
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*private static TextureResources createTexture(String name, NativeImage image) {
+        return OverlayTextures.upload(name, image, true);
+    }
+    *///?} else if >=26.3 {
+    /*private static DynamicTexture createTexture(String name, NativeImage image) {
+        return new DynamicTexture(() -> name, image) {
+            @Override public com.mojang.renderpearl.api.textures.GpuSampler getSampler() {
+                return com.mojang.blaze3d.systems.RenderSystem.getSamplerCache()
+                        .getClampToEdge(com.mojang.renderpearl.api.textures.FilterMode.LINEAR);
+            }
+        };
+    }
+    *///?} else if >=26.1 {
     /*private static DynamicTexture createTexture(String name, NativeImage image) {
         return new DynamicTexture(() -> name, image) {
             @Override public com.mojang.blaze3d.textures.GpuSampler getSampler() {

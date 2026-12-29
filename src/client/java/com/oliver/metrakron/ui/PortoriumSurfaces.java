@@ -1,6 +1,10 @@
 package com.oliver.metrakron.ui;
 
-//? if >=26.1 {
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.resources.Identifier;
+*///?} else if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
@@ -133,7 +137,9 @@ final class PortoriumSurfaces {
             /*LegacyDrawContext context,
             *///?}
             Identifier texture, int x, int y, int w, int h, float u, float v, int sw, int sh, int tw, int th) {
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*context.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, w, h, sw, sh, tw, th, -1);
+        *///?} else if >=26.1 {
         /*context.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, sw, sh, tw, th, -1);
         *///?} else if >=1.21.6 {
         /*context.drawTexture(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, sw, sh, tw, th, -1);

@@ -1,5 +1,7 @@
 # ERYDON Metrakron
 
+Development builds of 1.2.3 add exact 26.3 and 26.4.1 adapters using Java 25 and Fabric Loader 0.20.1. The published installation instructions below apply to 1.2.2 until the new bundle passes its universal audit.
+
 ![Animated ERYDON Metrakron logo](docs/branding/metrakron-logo.gif)
 
 ERYDON Metrakron is a client-side Fabric mod that shows an honest,
@@ -198,7 +200,7 @@ build the universal download and audit its metadata, nested hashes, resources,
 bytecode, and deterministic ZIP layout. Set `-Pmetrakron.python=<command>` if
 Python 3 is not available as the platform's normal `python` or `python3`
 command. The result is written to
-`build/libs/metrakron-fabric-universal-1.2.2.jar`.
+`build/libs/metrakron-fabric-universal-1.2.3.jar`.
 
 To regenerate the runtime animation, install Pillow and run
 `python tools/import_logo_animation.py --frames-dir <lossless-metrakron-logo-frames>`.
