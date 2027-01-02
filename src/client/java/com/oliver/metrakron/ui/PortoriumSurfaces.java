@@ -2,7 +2,6 @@ package com.oliver.metrakron.ui;
 
 //? if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 *///?} else {
 import net.minecraft.util.Identifier;
@@ -19,6 +18,16 @@ import com.mojang.blaze3d.systems.RenderSystem;
 
 /** Portorium controls retain native button interaction and focus semantics. */
 final class PortoriumSurfaces {
+    //? if >=26.4 {
+    /*static final net.minecraft.client.gui.GuiPipeline TEXTURED = net.minecraft.client.gui.GuiPipeline.TEXTURED;
+    *///?} else if >=26.3 {
+    /*static final com.mojang.renderpearl.api.pipeline.RenderPipeline TEXTURED =
+            net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
+    *///?} else if >=26.1 {
+    /*static final com.mojang.blaze3d.pipeline.RenderPipeline TEXTURED =
+            net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
+    *///?}
+
     private static final Identifier STONE = id("portorium_control_background.png");
     private static final Identifier BRONZE = id("portorium_control_frame.png");
     private static final Identifier SILVER = id("portorium_control_frame_silver.png");
@@ -134,7 +143,7 @@ final class PortoriumSurfaces {
             *///?}
             Identifier texture, int x, int y, int w, int h, float u, float v, int sw, int sh, int tw, int th) {
         //? if >=26.1 {
-        /*context.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, sw, sh, tw, th, -1);
+        /*context.blit(PortoriumSurfaces.TEXTURED, texture, x, y, u, v, w, h, sw, sh, tw, th, -1);
         *///?} else if >=1.21.6 {
         /*context.drawTexture(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, sw, sh, tw, th, -1);
         *///?} else if >=1.21.4 {

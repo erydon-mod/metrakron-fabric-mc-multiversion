@@ -9,12 +9,13 @@ import com.oliver.metrakron.overlay.OverlayClock;
 import com.oliver.metrakron.overlay.OverlayLayout;
 import com.oliver.metrakron.overlay.StoneCrop;
 import com.oliver.metrakron.timing.LoadSnapshot;
+//? if >=26.1 && <26.4 {
+/*import net.minecraft.client.renderer.texture.DynamicTexture;
+*///?}
 //? if >=26.1 {
 /*import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 *///?} else {
 import net.minecraft.client.MinecraftClient;
@@ -290,7 +291,9 @@ public final class MetrakronOverlayRenderer {
     private static boolean initializeNeriumTexture(MinecraftClient client) {
     //?}
         NativeImage image = null;
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*BundledTexture texture = null;
+        *///?} else if >=26.1 {
         /*DynamicTexture texture = null;
         *///?} else {
         NativeImageBackedTexture texture = null;
@@ -302,15 +305,17 @@ public final class MetrakronOverlayRenderer {
             image = NativeImage.read(stream);
             stoneWidth = image.getWidth();
             stoneHeight = image.getHeight();
-            //? if >=26.1 {
-            /*texture = createTexture("ERYDON Metrakron nerium panel", image);
+            //? if >=26.4 {
+            /*texture = new BundledTexture(image, AppearanceSettings.current().stoneResource(), false);
             *///?} else {
             texture = createTexture("ERYDON Metrakron nerium panel", image);
             //?}
             image = null;
             //? if <1.21.5
             texture.setFilter(true, false);
-            //? if >=26.1 {
+            //? if >=26.4 {
+            /*texture.register(client, NERIUM_TEXTURE);
+            *///?} else if >=26.1 {
             /*client.getTextureManager().register(NERIUM_TEXTURE, texture);
             *///?} else {
             client.getTextureManager().registerTexture(NERIUM_TEXTURE, texture);
@@ -367,11 +372,11 @@ public final class MetrakronOverlayRenderer {
         }
     }
 
-    //? if >=26.1 {
+    //? if >=26.1 && <26.4 {
     /*private static DynamicTexture createTexture(String name, NativeImage image) {
         return new DynamicTexture(() -> name, image);
     }
-    *///?} else {
+    *///?} else if <26.1 {
     private static NativeImageBackedTexture createTexture(String name, NativeImage image) {
         //? if >=1.21.5 {
         /*return new NativeImageBackedTexture(() -> name, image);
@@ -405,7 +410,7 @@ public final class MetrakronOverlayRenderer {
     ) {
         //? if >=26.1 {
         /*context.blit(
-                RenderPipelines.GUI_TEXTURED,
+                PortoriumSurfaces.TEXTURED,
                 texture,
                 x,
                 y,

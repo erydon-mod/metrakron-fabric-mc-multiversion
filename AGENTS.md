@@ -7,13 +7,13 @@
   `com.oliver.metrakron`.
 - Target: client-side Fabric with exact adapters for Minecraft 1.18.2, 1.19.2,
   1.19.4, 1.20.1, 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.8, 1.21.11, 26.1.2,
-  and 26.2. Do not advertise or broaden a target until its adapter compiles,
+  26.2, 26.3, and 26.4.1. Do not advertise or broaden a target until its adapter compiles,
   tests, and passes the universal audit.
 - Adapters use Java 17 through 1.20.4, Java 21 from 1.20.6 through 1.21.11,
-  and Java 25 for 26.1.2 and 26.2.
+  and Java 25 for 26.1.2 through 26.4.1. Run Gradle itself on JDK 25.
 - Fabric Loader minima follow the selected Fabric API: 0.16.10 through 1.21.4,
-  0.16.13 for 1.21.8, 0.17.3 for 1.21.11, 0.18.4 for 26.1.2, and the
-  officially recommended 0.19.3 for 26.2. The classless outer bundle must
+  0.16.13 for 1.21.8, 0.17.3 for 1.21.11, 0.18.4 for 26.1.2,
+  0.19.3 for 26.2 and 26.3, and 0.20.0 for 26.4.1. The classless outer bundle must
   retain the lowest common minimum, 0.16.10.
 - The published artifact is one classless deterministic outer JAR containing
   exact, pairwise-disjoint nested adapters. Never merge their class trees.
@@ -56,7 +56,8 @@
 - Keep `en_us`, `de_de`, and `es_es` player text aligned.
 - Keep the exact Minecraft, Java, Fabric Loader, and Fabric API matrix
   synchronized across `settings.gradle`, `stonecutter.properties.toml`,
-  `stonecutter.gradle`, and `tools/audit_universal.py`.
+  `stonecutter.gradle`, and `tools/audit_universal.py`. Keep the adapter count
+  in `tools/VerifySharedAssets.java` and Mod Menu versions in `build.gradle` aligned.
 - Use `gradlew.bat checkAdapters` for routine validation; it must not package
   release or test JARs.
 - Do not run `universalJar`, `auditUniversalJar`, adapter packaging tasks, or

@@ -70,7 +70,14 @@ public final class MetrakronClient implements ClientModInitializer {
         ScreenEvents.AFTER_INIT.register((ignoredClient, screen, scaledWidth, scaledHeight) ->
                 ScreenEvents.afterExtract(screen).register(MetrakronClient::renderScreenTimer)
         );
-        HudElementRegistry.addLast(
+        *///?}
+        //? if >=26.4 {
+        /*HudElementRegistry.addLast(
+                Identifier.fromNamespaceAndPath(MOD_ID, "world_load_timer"),
+                graphics -> renderWorldTimer(client, graphics)
+        );
+        *///?} else if >=26.1 {
+        /*HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath(MOD_ID, "world_load_timer"),
                 (graphics, deltaTracker) -> renderWorldTimer(client, graphics)
         );
@@ -84,7 +91,9 @@ public final class MetrakronClient implements ClientModInitializer {
         LOGGER.info("ERYDON Metrakron loading timer initialized");
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*private static void renderScreenTimer(Screen screen, GuiGraphicsExtractor context) {
+    *///?} else if >=26.1 {
     /*private static void renderScreenTimer(
             Screen screen,
             GuiGraphicsExtractor context,

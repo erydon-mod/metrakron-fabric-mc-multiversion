@@ -3,12 +3,20 @@ package com.oliver.metrakron.ui;
 import com.google.gson.Gson;
 import com.oliver.metrakron.MetrakronClient;
 import com.oliver.metrakron.overlay.AppearanceSettings;
+//? if >=26.3 && <26.4 {
+/*import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuSampler;
+*///?} else if >=26.1 && <26.3 {
+/*import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.GpuSampler;
+*///?}
+//? if >=26.1 && <26.4 {
+/*import net.minecraft.client.renderer.texture.DynamicTexture;
+*///?}
 //? if >=26.1 {
 /*import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 *///?} else {
 //? if >=1.21.6 {
@@ -87,7 +95,9 @@ final class BitmapCinzelFont {
         loadedFont = selectedFont;
 
         NativeImage image = null;
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*BundledTexture texture = null;
+        *///?} else if >=26.1 {
         /*DynamicTexture texture = null;
         *///?} else {
         NativeImageBackedTexture texture = null;
@@ -106,8 +116,8 @@ final class BitmapCinzelFont {
                 throw new IOException("Cinzel atlas metadata does not match its texture");
             }
 
-            //? if >=26.1 {
-            /*texture = createTexture(image);
+            //? if >=26.4 {
+            /*texture = new BundledTexture(image, ATLAS_PNG.replace("cinzel", selectedFont), true);
             *///?} else {
             texture = createTexture(image);
             //?}
@@ -115,7 +125,9 @@ final class BitmapCinzelFont {
             // Dynamic textures bypass .mcmeta, so filtering is set explicitly.
             //? if <1.21.9
             texture.setFilter(true, false);
-            //? if >=26.1 {
+            //? if >=26.4 {
+            /*texture.register(client, TEXTURE);
+            *///?} else if >=26.1 {
             /*client.getTextureManager().register(TEXTURE, texture);
             *///?} else {
             client.getTextureManager().registerTexture(TEXTURE, texture);
@@ -153,7 +165,9 @@ final class BitmapCinzelFont {
         timerFont = selectedFont;
         timerAtlas = null;
         NativeImage image = null;
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*BundledTexture texture = null;
+        *///?} else if >=26.1 {
         /*DynamicTexture texture = null;
         *///?} else {
         NativeImageBackedTexture texture = null;
@@ -185,11 +199,17 @@ final class BitmapCinzelFont {
                     || loaded.textureWidth != image.getWidth() || loaded.textureHeight != image.getHeight()) {
                 throw new IOException("Timer atlas metrics do not match its texture");
             }
+            //? if >=26.4 {
+            /*texture = new BundledTexture(image, base + ".png", true);
+            *///?} else {
             texture = createTexture(image);
+            //?}
             image = null;
             //? if <1.21.9
             texture.setFilter(true, false);
-            //? if >=26.1 {
+            //? if >=26.4 {
+            /*texture.register(client, TIMER_TEXTURE);
+            *///?} else if >=26.1 {
             /*client.getTextureManager().register(TIMER_TEXTURE, texture);
             *///?} else {
             client.getTextureManager().registerTexture(TIMER_TEXTURE, texture);
@@ -464,7 +484,7 @@ final class BitmapCinzelFont {
                     int height = glyph.height;
                 //? if >=26.1 {
                 /*context.blit(
-                        RenderPipelines.GUI_TEXTURED,
+                        PortoriumSurfaces.TEXTURED,
                         texture,
                         x,
                         y,
@@ -542,16 +562,16 @@ final class BitmapCinzelFont {
         }
     }
 
-    //? if >=26.1 {
+    //? if >=26.1 && <26.4 {
     /*private static DynamicTexture createTexture(NativeImage image) {
         return new DynamicTexture(() -> "ERYDON Metrakron Cinzel atlas", image) {
-            @Override public com.mojang.blaze3d.textures.GpuSampler getSampler() {
+            @Override public GpuSampler getSampler() {
                 return com.mojang.blaze3d.systems.RenderSystem.getSamplerCache()
-                        .getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR);
+                        .getClampToEdge(FilterMode.LINEAR);
             }
         };
     }
-    *///?} else {
+    *///?} else if <26.1 {
     private static NativeImageBackedTexture createTexture(NativeImage image) {
         //? if >=1.21.9 {
         /*return new NativeImageBackedTexture(() -> "ERYDON Metrakron Cinzel atlas", image) {

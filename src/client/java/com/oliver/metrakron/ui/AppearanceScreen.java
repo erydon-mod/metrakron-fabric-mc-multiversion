@@ -144,7 +144,10 @@ public final class AppearanceScreen extends PortoriumScreen {
                 : t("metrakron.appearance." + key, t("metrakron.appearance." + value.toLowerCase(java.util.Locale.ROOT)));
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX(), mouseY = context.mouseY();
+    *///?} else if >=26.1 {
     /*@Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
     *///?} else if >=1.20 {
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {

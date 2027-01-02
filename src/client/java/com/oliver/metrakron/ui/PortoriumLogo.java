@@ -1,8 +1,17 @@
 package com.oliver.metrakron.ui;
 
+//? if >=26.3 && <26.4 {
+/*import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuSampler;
+*///?} else if >=26.1 && <26.3 {
+/*import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.GpuSampler;
+*///?}
+//? if >=26.1 && <26.4 {
+/*import net.minecraft.client.renderer.texture.DynamicTexture;
+*///?}
 //? if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 *///?} else {
 import net.minecraft.util.Identifier;
@@ -24,7 +33,6 @@ import java.io.InputStream;
 //? if >=26.1 {
 /*import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 *///?} else {
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.texture.NativeImage;
@@ -135,7 +143,9 @@ final class PortoriumLogo {
     private static boolean initializeLogoTexture(MinecraftClient client, Identifier target, String resource, int width, int height) {
     //?}
         NativeImage image = null;
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*BundledTexture texture = null;
+        *///?} else if >=26.1 {
         /*DynamicTexture texture = null;
         *///?} else {
         NativeImageBackedTexture texture = null;
@@ -148,8 +158,8 @@ final class PortoriumLogo {
             if (width > 0 && (image.getWidth() != width || image.getHeight() != height)) {
                 throw new IOException("Unexpected branding sheet dimensions for " + resource);
             }
-            //? if >=26.1 {
-            /*texture = createTexture("ERYDON Metrakron branding atlas", image);
+            //? if >=26.4 {
+            /*texture = new BundledTexture(image, resource, true);
             *///?} else {
             texture = createTexture("ERYDON Metrakron branding atlas", image);
             //?}
@@ -157,7 +167,9 @@ final class PortoriumLogo {
             // Dynamic textures bypass .mcmeta; keep smooth filtering on every adapter.
             //? if <1.21.9
             texture.setFilter(true, false);
-            //? if >=26.1 {
+            //? if >=26.4 {
+            /*texture.register(client, target);
+            *///?} else if >=26.1 {
             /*client.getTextureManager().register(target, texture);
             *///?} else {
             client.getTextureManager().registerTexture(target, texture);
@@ -179,16 +191,16 @@ final class PortoriumLogo {
         }
     }
 
-    //? if >=26.1 {
+    //? if >=26.1 && <26.4 {
     /*private static DynamicTexture createTexture(String name, NativeImage image) {
         return new DynamicTexture(() -> name, image) {
-            @Override public com.mojang.blaze3d.textures.GpuSampler getSampler() {
+            @Override public GpuSampler getSampler() {
                 return com.mojang.blaze3d.systems.RenderSystem.getSamplerCache()
-                        .getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR);
+                        .getClampToEdge(FilterMode.LINEAR);
             }
         };
     }
-    *///?} else {
+    *///?} else if <26.1 {
     private static NativeImageBackedTexture createTexture(String name, NativeImage image) {
         //? if >=1.21.9 {
         /*return new NativeImageBackedTexture(() -> name, image) {

@@ -10,8 +10,8 @@ rejects versions Metrakron has not tested.
 Metrakron does not depend on the ERYDON mod.
 
 The universal bundle stores the unchanged textures and fonts once, shared by all
-12 exact-version adapters. Keep the universal JAR intact: its small nested adapters
-are not standalone installs. The desktop helper loads its selected adapter together
+14 exact-version adapters. Install the complete universal JAR so the selected
+adapter can access its resources. The desktop helper loads its selected adapter together
 with the outer bundle to access those same assets.
 Only the small Mod Menu icon is retained locally in each adapter, because Mod Menu
 resolves icons within each mod's own container.
@@ -68,12 +68,12 @@ Source and issue tracking are public at
 
 ## Install
 
-Install `metrakron-fabric-universal-1.2.2.jar` and the matching Fabric API for
+Install `metrakron-fabric-universal-1.2.3.jar` and the matching Fabric API for
 the game version. Do not install one of the internal adapter JARs separately.
 Metrakron follows the minimum Loader version already required by that Fabric
 API instead of forcing every older modpack onto the newest Loader.
 
-The current universal download supports these exact releases:
+The universal bundle supports these exact releases.
 
 | Java used by Minecraft | Minimum Fabric Loader | Supported Minecraft versions |
 | --- | --- | --- |
@@ -82,10 +82,10 @@ The current universal download supports these exact releases:
 | Java 21 | 0.16.13 | 1.21.8 |
 | Java 21 | 0.17.3 | 1.21.11 |
 | Java 25 | 0.18.4 | 26.1.2 |
-| Java 25 | 0.19.3 | 26.2 |
+| Java 25 | 0.19.3 | 26.2, 26.3 |
+| Java 25 | 0.20.0 | 26.4.1 |
 
-Those are exact compatibility points, not an untested claim that every release
-between 1.18.2 and 26.2 is interchangeable.
+Use one of the exact Minecraft versions listed above.
 
 ## What it measures
 
@@ -198,7 +198,7 @@ build the universal download and audit its metadata, nested hashes, resources,
 bytecode, and deterministic ZIP layout. Set `-Pmetrakron.python=<command>` if
 Python 3 is not available as the platform's normal `python` or `python3`
 command. The result is written to
-`build/libs/metrakron-fabric-universal-1.2.2.jar`.
+`build/libs/metrakron-fabric-universal-1.2.3.jar`.
 
 To regenerate the runtime animation, install Pillow and run
 `python tools/import_logo_animation.py --frames-dir <lossless-metrakron-logo-frames>`.
@@ -229,9 +229,10 @@ investigating a platform-specific graphics failure. Omit `--require-accelerated`
 to allow a software-only surface; the output states which path was exercised.
 
 Disposable nested-bundle launch checks are available as
-`:smoke1201:runClient`, `:smoke12111:runClient`, and `:smoke262:runClient`.
+`:smoke1201:runClient`, `:smoke12111:runClient`, `:smoke262:runClient`,
+`:smoke263:runClient`, and `:smoke2641:runClient`.
 They use isolated folders under `build/smoke-runs` and do not alter normal
-Minecraft or CurseForge instances. Each mirrors the full 12-candidate nested
+Minecraft or CurseForge instances. Each mirrors the full 14-candidate nested
 layout while replacing only its selected adapter with a development-mapped copy
 for the Loom client. These checks therefore exercise Loader selection as well
 as startup, but complement rather than replace the strict audit of the
@@ -242,6 +243,7 @@ production-remapped universal JAR.
 The runtime-tested path covers vanilla/Fabric startup, the first usable menu,
 singleplayer world-list launches, vanilla's blocking world-data wait, intervening
 screens, and the first playable world frames. Launcher Quick Play has automated
-lifecycle/history tests and exact world-open hook checks against all 12 adapters;
-in-game launcher validation is still needed. A mod with a completely custom
+lifecycle and history tests. All 14 adapters check the world-open and startup
+render hooks against Minecraft’s method signatures.
+Quick Play still needs an in-game launcher check. A mod with a completely custom
 world-launch route may need a small compatibility hook.

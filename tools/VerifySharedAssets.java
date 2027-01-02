@@ -40,7 +40,7 @@ public class VerifySharedAssets {
                 Files.delete(adapter);
                 adapters++;
             }
-            if (adapters != 12 || assets.size() < 27) throw new AssertionError("Incomplete bundle");
+            if (adapters != 14 || assets.size() < 27) throw new AssertionError("Incomplete bundle");
             System.out.println("Verified " + assets.size() + " shared assets, all fonts and bitmap timers across " + adapters + " isolated adapters.");
         } finally {
             Files.deleteIfExists(scratch.resolve("adapter.jar"));

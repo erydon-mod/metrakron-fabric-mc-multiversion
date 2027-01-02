@@ -37,9 +37,11 @@ abstract class ReadyScreenMixin {
             DrawContext context,
             //?}
     //?}
+            //? if <26.4 {
             int mouseX,
             int mouseY,
             float delta,
+            //?}
             CallbackInfo callbackInfo
     ) {
         MetrakronClient.finishStartupIfReady();

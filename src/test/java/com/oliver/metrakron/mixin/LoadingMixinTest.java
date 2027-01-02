@@ -17,17 +17,28 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Runs against each adapter's actual mapped Minecraft classes, without starting a game. */
-class QuickPlayWorldOpenMixinTest {
+class LoadingMixinTest {
     @Test
     void worldOpenInjectionMatchesTheExactMinecraftMethodAndArguments() throws IOException {
-        ClassNode mixin = readClass("com/oliver/metrakron/mixin/QuickPlayWorldOpenMixin");
+        assertInjection("QuickPlayWorldOpenMixin", "metrakron$observeQuickPlayWorld", "HEAD", true);
+    }
+
+    @Test
+    void startupRenderHooksMatchTheMinecraftScreenAndOverlaySignatures() throws IOException {
+        assertInjection("ReadyScreenMixin", "metrakron$finishStartupClock", "TAIL", false);
+        assertInjection("SplashOverlayMixin", "metrakron$drawStartupClock", "TAIL", false);
+    }
+
+    private static void assertInjection(String mixinName, String handlerName, String at, boolean exactDescriptor)
+            throws IOException {
+        ClassNode mixin = readClass("com/oliver/metrakron/mixin/" + mixinName);
         AnnotationNode targetAnnotation = annotation(mixin.visibleAnnotations, mixin.invisibleAnnotations,
                 "Lorg/spongepowered/asm/mixin/Mixin;");
         List<?> targets = (List<?>) value(targetAnnotation, "value");
         assertEquals(1, targets.size());
         ClassNode target = readClass(((Type) targets.get(0)).getInternalName());
         MethodNode handler = mixin.methods.stream()
-                .filter(method -> method.name.equals("metrakron$observeQuickPlayWorld"))
+                .filter(method -> method.name.equals(handlerName))
                 .findFirst().orElseThrow();
         AnnotationNode injection = annotation(handler.visibleAnnotations, handler.invisibleAnnotations,
                 "Lorg/spongepowered/asm/mixin/injection/Inject;");
@@ -35,7 +46,7 @@ class QuickPlayWorldOpenMixinTest {
         assertEquals(1, selectors.size());
         String selector = (String) selectors.get(0);
         List<MethodNode> matches = target.methods.stream()
-                .filter(method -> (method.name + method.desc).equals(selector)).toList();
+                .filter(method -> (exactDescriptor ? method.name + method.desc : method.name).equals(selector)).toList();
         assertEquals(1, matches.size(), "Missing or ambiguous hook in " + target.name + ": " + selector);
 
         MethodNode method = matches.get(0);
@@ -47,11 +58,11 @@ class QuickPlayWorldOpenMixinTest {
         assertEquals("org/spongepowered/asm/mixin/injection/callback/CallbackInfo",
                 handlerArguments[handlerArguments.length - 1].getInternalName());
         List<?> injectionPoints = (List<?>) value(injection, "at");
-        assertEquals("HEAD", value((AnnotationNode) injectionPoints.get(0), "value"));
+        assertEquals(at, value((AnnotationNode) injectionPoints.get(0), "value"));
     }
 
     private static ClassNode readClass(String name) throws IOException {
-        try (InputStream stream = QuickPlayWorldOpenMixinTest.class.getClassLoader()
+        try (InputStream stream = LoadingMixinTest.class.getClassLoader()
                 .getResourceAsStream(name + ".class")) {
             assertNotNull(stream, "Missing class resource: " + name);
             ClassNode node = new ClassNode();
